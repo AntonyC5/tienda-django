@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi tienda</title>
+    <link rel="stylesheet" href="{% static 'tienda/estilo.css' %}">
+</head>
+<body>
+    <h1>Productos de mi tienda</h1>
+    <ul>
+        {% for producto in productos %}
+            <li>{{ producto.nombre }} — Bs {{ producto.precio }}</li>
+        {% empty %}
+            <li>Todavía no hay productos registrados.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
